@@ -7,7 +7,8 @@
     "editor": ">=3.8.8",
     "scripts": {
         "preinstall": "node ./scripts/preinstall.js",
-        "build": "npx tsc"
+        "build": "npx tsc",
+        "test": "npm run build && node --test tests/*.test.js"
     },
     "description": "i18n:cocos_mcp.description",
     "main": "./dist/main.js",
@@ -35,16 +36,23 @@
         }
     },
     "contributions": {
+        "profile": {
+            "project": {
+                "port": {
+                    "default": 9527
+                }
+            }
+        },
         "menu": [
             {
                 "path": "i18n:menu.panel/cocos_mcp",
-                "label": "i18n:cocos_mcp.open_panel",
+                "label": "Open Panel",
                 "message": "open-panel"
             },
             {
-                "path": "i18n:menu.develop/cocos_mcp",
-                "label": "i18n:cocos_mcp.send_to_panel",
-                "message": "send-to-panel"
+                "path": "i18n:menu.panel/cocos_mcp",
+                "label": "Reload Extension",
+                "message": "reload-extension"
             }
         ],
         "messages": {
@@ -53,9 +61,29 @@
                     "openPanel"
                 ]
             },
-            "send-to-panel": {
+            "reload-extension": {
                 "methods": [
-                    "default.hello"
+                    "reloadExtension"
+                ]
+            },
+            "start-server": {
+                "methods": [
+                    "startServer"
+                ]
+            },
+            "stop-server": {
+                "methods": [
+                    "stopServer"
+                ]
+            },
+            "clear-logs": {
+                "methods": [
+                    "clearLogs"
+                ]
+            },
+            "query-status": {
+                "methods": [
+                    "queryStatus"
                 ]
             }
         }

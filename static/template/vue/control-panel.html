@@ -1,0 +1,40 @@
+<div class="control-panel">
+    <section class="card toolbar">
+        <span class="dot" :class="{ running: status && status.runningPort !== null }"></span>
+        <span class="status">{{ statusText }}</span>
+        <template v-if="status">
+            <ui-button v-if="status.runningPort !== null" class="stop" type="danger" @click="stop">Stop</ui-button>
+            <template v-else>
+                <label>Port <input v-model.number="port" class="port" type="number" min="1" max="65535"></label>
+                <ui-button class="start" type="primary" @click="start">Start</ui-button>
+            </template>
+        </template>
+    </section>
+    <p v-if="error" class="error">{{ error }}</p>
+
+    <section>
+        <h3>Client setup</h3>
+        <p class="hint">Register the server in your AI client once, and again if the port changes.</p>
+        <div v-for="config in clientConfigs" :key="config.label" class="card config">
+            <header>
+                <span>{{ config.label }}</span>
+                <ui-button class="copy" @click="copy(config)">{{ copied === config.text ? 'Copied' : 'Copy' }}</ui-button>
+            </header>
+            <pre>{{ config.text }}</pre>
+        </div>
+    </section>
+
+    <section class="log-section">
+        <header>
+            <h3>Logs</h3>
+            <ui-button v-if="logs.length" class="clear" @click="clearLogs">Clear</ui-button>
+        </header>
+        <div class="card logs">
+            <div v-for="entry in logs" :key="entry.id" class="entry" :class="entry.level">
+                <time>{{ formatTime(entry.time) }}</time>
+                <span>{{ entry.message }}</span>
+            </div>
+            <div v-if="!logs.length" class="hint">No logs yet.</div>
+        </div>
+    </section>
+</div>

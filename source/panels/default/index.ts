@@ -3,6 +3,7 @@
 import { readFileSync } from 'fs-extra';
 import { join } from 'path';
 import { createApp, App, defineComponent } from 'vue';
+import { ControlPanel } from '../control/control-panel';
 const panelDataMap = new WeakMap<any, App>();
 /**
  * @zh 如果希望兼容 3.3 之前的版本可以使用下方的代码
@@ -22,48 +23,17 @@ module.exports = Editor.Panel.define({
     style: readFileSync(join(__dirname, '../../../static/style/default/index.css'), 'utf-8'),
     $: {
         app: '#app',
-        text: '#text',
-    },
-    methods: {
-        hello() {
-            if (this.$.text) {
-                this.$.text.innerHTML = 'hello';
-                console.log('[cocos-panel-html.default]: hello');
-            }
-        },
     },
     ready() {
-        if (this.$.text) {
-            this.$.text.innerHTML = 'Hello Cocos.';
-        }
         if (this.$.app) {
             const app = createApp({});
             app.config.compilerOptions.isCustomElement = (tag) => tag.startsWith('ui-');
-
-            app.component(
-                'MyCounter',
-                defineComponent({
-                    data() {
-                        return {
-                            counter: 0,
-                        };
-                    },
-                    methods: {
-                        addition() {
-                            this.counter += 1;
-                        },
-                        subtraction() {
-                            this.counter -= 1;
-                        },
-                    },
-                    template: readFileSync(join(__dirname, '../../../static/template/vue/counter.html'), 'utf-8'),
-                }),
-            );
+            app.component("ControlPanel", ControlPanel);
             app.mount(this.$.app);
             panelDataMap.set(this, app);
         }
     },
-    beforeClose() {},
+    beforeClose() { },
     close() {
         const app = panelDataMap.get(this);
         if (app) {

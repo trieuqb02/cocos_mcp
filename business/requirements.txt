@@ -1,0 +1,5 @@
+cosco_mcp Business
+
+- create connect by HTTP transport on extension of cocos creator (pass)
+- create Control-Panel UI to oparate mcp connection (pass)
+- 
